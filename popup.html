@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Compatibility Checker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Resume Compatibility</h1>
+            <p>Powered by Claude AI</p>
+            <button id="settings-toggle" class="settings-toggle">⚙️</button>
+        </div>
+
+        <div class="main-content">
+            <div id="upload-section" class="section">
+                <div id="upload-area" class="upload-area">
+                    <div class="upload-icon">📄</div>
+                    <h3>Upload or Drag & Drop Resume</h3>
+                    <p>Supports PDF, DOC, DOCX, TXT files</p>
+                    <p class="upload-note">PDF text extraction available - works best with text-based PDFs</p>
+                    <input type="file" id="file-input" accept=".txt,.pdf,.doc,.docx" style="display: none;">
+                    <button id="choose-file-btn" class="btn-primary">Choose File</button>
+                </div>
+                <div id="file-info" style="display: none;">
+                    <span id="file-name"></span>
+                    <button id="remove-file" class="btn-remove">×</button>
+                </div>
+            </div>
+
+            <div id="analysis-section" class="section" style="display: none;">
+                <div class="compatibility-score">
+                    <div class="score-circle">
+                        <span id="compatibility-score">--</span>
+                        <small>%</small>
+                    </div>
+                    <p>Compatibility Rating</p>
+                </div>
+                <div class="action-buttons">
+                    <button id="details-btn" class="btn-primary">📊 View Details</button>
+                    <!-- <button id="modify-btn" class="btn-primary">✨ Optimize Resume</button> -->
+                </div>
+            </div>
+
+            <div id="details-section" class="section" style="display: none;">
+                <div class="details-header">
+                    <h3>Analysis Details</h3>
+                    <button id="back-to-analysis" class="btn-back">← Back</button>
+                </div>
+                <div id="details-content" class="details-content"></div>
+            </div>
+
+            <div id="modification-section" class="section" style="display: none;">
+                <div class="modification-header">
+                    <h3>Resume Optimization</h3>
+                    <button id="back-to-analysis-2" class="btn-back">← Back</button>
+                </div>
+                <div id="modification-status" class="status-message">
+                    <div class="loading-spinner"></div>
+                    <p>Optimizing your resume...</p>
+                </div>
+                <div id="modification-result" style="display: none;"></div>
+            </div>
+
+            <div id="settings-section" class="section" style="display: none;">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <label>Claude API Key:</label>
+                    <input type="password" id="api-key" placeholder="Enter your Claude API key">
+                    <div class="api-key-buttons">
+                        <button id="save-api-key" class="btn-primary">Save & Validate</button>
+                        <button id="toggle-password" class="btn-secondary">👁️</button>
+                    </div>
+                    <div id="api-key-status" class="api-key-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p id="loading-text">Analyzing resume...</p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
